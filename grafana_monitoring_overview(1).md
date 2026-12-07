@@ -230,7 +230,11 @@ route:
 
 Плагин Zabbix в Grafana фильтрует Host по **видимому имени** (`name`), не по техническому `host`. `VPN-MATRIX-vpn-16-17-MSK` в Host даёт `frames: []`; нужно `MSK → ZEL · ISP1`.
 
-Рабочий дашборд матрицы (ICMP / потери / RTT по всем каналам группы): uid `vpn-matrix`, JSON `grafana/vpn-matrix-dashboard.json`. Импорт:
+Рабочий дашборд матрицы (ICMP / потери / RTT по всем каналам группы): uid `vpn-matrix`, JSON `grafana/vpn-matrix-dashboard.json`.
+
+Импорт через API требует роль Editor/Admin (`dashboards:create` или `dashboards:write`). Токен, которым ходили в `/api/ds/query`, для записи дашборда недостаточен.
+
+Через API (токен Editor):
 
 ```bash
 curl -sk -X POST "https://localhost/api/dashboards/db" \
@@ -238,6 +242,8 @@ curl -sk -X POST "https://localhost/api/dashboards/db" \
   -H "Authorization: Bearer $GTOKEN" \
   -d @grafana/vpn-matrix-import-body.json
 ```
+
+Через UI: Dashboards → New → Import → файл `grafana/vpn-matrix-dashboard.json` (не `*-import-body.json`).
 
 ### Данные item_hosts.json
 

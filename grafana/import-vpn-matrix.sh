@@ -12,6 +12,9 @@ if [[ -z "${GTOKEN:-}" ]]; then
   exit 1
 fi
 
+# Viewer/datasource-токен проходит /api/ds/query, но не создаёт дашборды.
+# Нужна роль Editor или Admin (dashboards:create / dashboards:write).
+
 if [[ ! -f "$BODY" ]]; then
   python3 "$ROOT/build_vpn_matrix_dashboard.py"
 fi
