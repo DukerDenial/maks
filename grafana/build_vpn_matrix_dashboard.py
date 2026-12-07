@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Сборка JSON дашборда Grafana «VPN · Матрица каналов».
 
-Фильтры завязаны на видимые имена Zabbix (name), не на технические host:
-плагин alexanderzobnin-zabbix-datasource ищет host.filter по name.
+Сетка как в Zabbix: строка = филиал-источник, столбец = филиал-назначение,
+в ячейке два квадрата ISP1 / ISP2 (item «Потери», %).
+Host-фильтр — видимое имя Zabbix (MSK → ZEL · ISP1), не технический host.
 """
 
 from __future__ import annotations
@@ -16,9 +17,30 @@ DS = {
 }
 
 GROUP = "Network / VPN channels matrix"
-# Видимые имена каналов содержат стрелку; STATUS и TEST-FRESHNESS отсекаются.
 HOSTS_CHANNELS = "/→/"
 HOST_SELECTED = "$channel"
+ARROW = "\u2192"
+DOT = "\u00b7"
+
+# Как на виджете Zabbix «строка филиал»: 5 площадок, в ячейке ISP 1 и 2.
+SITES = [
+    {"id": "APR", "title": "APR", "sub": "1 Ростелеком 2 Mosline"},
+    {"id": "MSK", "title": "MSK", "sub": "1 Citytelecom 2 MTC"},
+    {"id": "ZEL", "title": "ZEL", "sub": "1 Mastertel 2 Dataplanet"},
+    {"id": "KRG", "title": "KRG", "sub": "1 Ростелеком 2 MTC"},
+    {"id": "DLP", "title": "DLP", "sub": "1 Ростелеком 2 Naukanet"},
+]
+
+LABEL_W = 4
+CELL_W = 4
+ISP_W = 2
+CELL_H = 5
+HEADER_H = 3
+N = len(SITES)
+
+
+def vis_name(src: str, dst: str, isp: int) -> str:
+    return f"{src} {ARROW} {dst} {DOT} ISP{isp}"
 
 
 def set_alias(alias: str) -> dict:
@@ -65,36 +87,333 @@ def zbx_target(
     }
 
 
-def row(panel_id: int, title: str, y: int) -> dict:
+def text_panel(pid: int, x: int, y: int, w: int, h: int, md: str) -> dict:
     return {
-        "id": panel_id,
+        "id": pid,
+        "type": "text",
+        "title": "",
+        "transparent": True,
+        "gridPos": {"h": h, "w": w, "x": x, "y": y},
+        "options": {"mode": "markdown", "code": {"language": "plaintext", "showLineNumbers": False, "showMiniMap": False}, "content": md},
+        "pluginVersion": "11.0.0",
+    }
+
+
+def dash_panel(pid: int, x: int, y: int) -> dict:
+    return text_panel(pid, x, y, CELL_W, CELL_H, "\n\n# —")
+
+
+def isp_square(pid: int, x: int, y: int, src: str, dst: str, isp: int) -> dict:
+    host = vis_name(src, dst, isp)
+    return {
+        "id": pid,
+        "type": "stat",
+        "title": str(isp),
+        "description": host,
+        "datasource": DS,
+        "gridPos": {"h": CELL_H, "w": ISP_W, "x": x, "y": y},
+        "targets": [zbx_target("A", host, "Потери")],
+        "fieldConfig": {
+            "defaults": {
+                "displayName": str(isp),
+                "unit": "percent",
+                "decimals": 0,
+                "min": 0,
+                "max": 100,
+                "noValue": "нет данных",
+                "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                        {"color": "green", "value": None},
+                        {"color": "orange", "value": 5},
+                        {"color": "red", "value": 20},
+                    ],
+                },
+                "color": {"mode": "thresholds"},
+            },
+            "overrides": [],
+        },
+        "options": {
+            "reduceOptions": {
+                "calcs": ["lastNotNull"],
+                "fields": "",
+                "values": False,
+            },
+            "orientation": "auto",
+            "textMode": "value",
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "center",
+            "wideLayout": False,
+            "showPercentChange": False,
+        },
+    }
+
+
+def row_band(pid: int, title: str, y: int, collapsed: bool = False) -> dict:
+    return {
+        "id": pid,
         "type": "row",
         "title": title,
-        "collapsed": False,
+        "collapsed": collapsed,
         "gridPos": {"h": 1, "w": 24, "x": 0, "y": y},
         "panels": [],
     }
 
 
+panels: list[dict] = []
+pid = 1
+
+panels.append(row_band(pid, "Матрица филиалов (строка → столбец)", 0))
+pid += 1
+
+y0 = 1
+panels.append(
+    text_panel(
+        pid,
+        0,
+        y0,
+        LABEL_W,
+        HEADER_H,
+        "**СТРОКА ФИЛИАЛ**",
+    )
+)
+pid += 1
+for j, col in enumerate(SITES):
+    panels.append(
+        text_panel(
+            pid,
+            LABEL_W + j * CELL_W,
+            y0,
+            CELL_W,
+            HEADER_H,
+            f"**{col['title']}**  \n{col['sub']}",
+        )
+    )
+    pid += 1
+
+for i, src in enumerate(SITES):
+    y = y0 + HEADER_H + i * CELL_H
+    panels.append(
+        text_panel(
+            pid,
+            0,
+            y,
+            LABEL_W,
+            CELL_H,
+            f"**{src['title']}**  \n{src['sub']}",
+        )
+    )
+    pid += 1
+    for j, dst in enumerate(SITES):
+        x = LABEL_W + j * CELL_W
+        if i == j:
+            panels.append(dash_panel(pid, x, y))
+            pid += 1
+            continue
+        panels.append(isp_square(pid, x, y, src["id"], dst["id"], 1))
+        pid += 1
+        panels.append(isp_square(pid, x + ISP_W, y, src["id"], dst["id"], 2))
+        pid += 1
+
+legend_y = y0 + HEADER_H + N * CELL_H
+panels.append(
+    text_panel(
+        pid,
+        0,
+        legend_y,
+        24,
+        2,
+        "Зелёный — ответ (потери &lt; 5%). Оранжевый — качество (5–20%). "
+        "Красный — нет ICMP / потери ≥ 20%. Серый — нет данных. "
+        "Значение в квадрате — **Потери, %**. Цифра сверху — ISP1 / ISP2. "
+        "Хост Zabbix: `{строка} → {столбец} · ISPn`.",
+    )
+)
+pid += 1
+
+graphs_y = legend_y + 2
+panels.append(row_band(pid, "Графики канала $channel", graphs_y))
+pid += 1
+gy = graphs_y + 1
+
+def stat_metric(pid: int, x: int, w: int, title: str, item: str, unit: str, thresholds: list) -> dict:
+    return {
+        "id": pid,
+        "type": "stat",
+        "title": title,
+        "datasource": DS,
+        "gridPos": {"h": 4, "w": w, "x": x, "y": gy},
+        "targets": [zbx_target("A", HOST_SELECTED, item)],
+        "fieldConfig": {
+            "defaults": {
+                "unit": unit,
+                "thresholds": {"mode": "absolute", "steps": thresholds},
+                "color": {"mode": "thresholds"},
+            },
+            "overrides": [],
+        },
+        "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False},
+            "orientation": "auto",
+            "textMode": "auto",
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+        },
+    }
+
+
+panels.append(
+    stat_metric(
+        pid,
+        0,
+        4,
+        "ICMP",
+        "ICMP",
+        "none",
+        [{"color": "red", "value": None}, {"color": "green", "value": 1}],
+    )
+)
+pid += 1
+panels.append(
+    stat_metric(
+        pid,
+        4,
+        5,
+        "Потери",
+        "Потери",
+        "percent",
+        [
+            {"color": "green", "value": None},
+            {"color": "orange", "value": 5},
+            {"color": "red", "value": 20},
+        ],
+    )
+)
+pid += 1
+for x, title, item in (
+    (9, "RTT мин.", "RTT мин."),
+    (14, "RTT сред.", "RTT сред."),
+    (19, "RTT макс.", "RTT макс."),
+):
+    panels.append(
+        stat_metric(
+            pid,
+            x,
+            5,
+            title,
+            item,
+            "s",
+            [
+                {"color": "green", "value": None},
+                {"color": "yellow", "value": 0.05},
+                {"color": "red", "value": 0.1},
+            ],
+        )
+    )
+    pid += 1
+
+ty = gy + 4
+panels.append(
+    {
+        "id": pid,
+        "type": "timeseries",
+        "title": "$channel · ICMP и потери",
+        "datasource": DS,
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": ty},
+        "targets": [
+            zbx_target("A", HOST_SELECTED, "ICMP", alias="$__zbx_item"),
+            zbx_target("B", HOST_SELECTED, "Потери", alias="$__zbx_item"),
+        ],
+        "fieldConfig": {
+            "defaults": {
+                "custom": {
+                    "drawStyle": "line",
+                    "lineInterpolation": "smooth",
+                    "lineWidth": 1,
+                    "fillOpacity": 10,
+                    "showPoints": "never",
+                    "spanNulls": False,
+                    "axisPlacement": "auto",
+                },
+                "color": {"mode": "palette-classic"},
+            },
+            "overrides": [
+                {
+                    "matcher": {"id": "byName", "options": "Потери"},
+                    "properties": [
+                        {"id": "unit", "value": "percent"},
+                        {"id": "custom.axisPlacement", "value": "right"},
+                    ],
+                }
+            ],
+        },
+        "options": {
+            "legend": {
+                "displayMode": "list",
+                "placement": "bottom",
+                "showLegend": True,
+                "calcs": ["lastNotNull"],
+            },
+            "tooltip": {"mode": "multi", "sort": "none"},
+        },
+    }
+)
+pid += 1
+panels.append(
+    {
+        "id": pid,
+        "type": "timeseries",
+        "title": "$channel · RTT",
+        "datasource": DS,
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": ty},
+        "targets": [zbx_target("A", HOST_SELECTED, "/^RTT /", alias="$__zbx_item")],
+        "fieldConfig": {
+            "defaults": {
+                "unit": "s",
+                "custom": {
+                    "drawStyle": "line",
+                    "lineInterpolation": "smooth",
+                    "lineWidth": 1,
+                    "fillOpacity": 8,
+                    "showPoints": "never",
+                    "spanNulls": False,
+                    "axisPlacement": "auto",
+                },
+                "color": {"mode": "palette-classic"},
+            },
+            "overrides": [],
+        },
+        "options": {
+            "legend": {
+                "displayMode": "list",
+                "placement": "bottom",
+                "showLegend": True,
+                "calcs": ["lastNotNull", "max"],
+            },
+            "tooltip": {"mode": "multi", "sort": "none"},
+        },
+    }
+)
+
 dashboard = {
     "uid": "vpn-matrix",
     "title": "VPN · Матрица каналов",
     "description": (
-        "Рабочий дашборд по группе Zabbix «Network / VPN channels matrix». "
-        "Host-фильтр — видимое имя (MSK → ZEL · ISP1), не VPN-MATRIX-*. "
-        "Проверено 7 декабря 2026 запросом Metrics по MSK → ZEL · ISP1."
+        "Квадратная матрица как в Zabbix: строка филиал → столбец филиал, "
+        "в ячейке ISP1 и ISP2 (Потери %). Host — видимое имя "
+        "(MSK → ZEL · ISP1), группа Network / VPN channels matrix."
     ),
     "tags": ["vpn", "zabbix", "matrix"],
     "timezone": "Europe/Moscow",
     "schemaVersion": 39,
-    "version": 1,
+    "version": 2,
     "editable": True,
     "graphTooltip": 1,
     "refresh": "30s",
     "time": {"from": "now-6h", "to": "now"},
-    "timepicker": {
-        "refresh_intervals": ["10s", "30s", "1m", "5m"],
-    },
+    "timepicker": {"refresh_intervals": ["10s", "30s", "1m", "5m"]},
     "fiscalYearStartMonth": 0,
     "liveNow": False,
     "weekStart": "",
@@ -128,8 +447,8 @@ dashboard = {
                 "sort": 1,
                 "current": {
                     "selected": True,
-                    "text": "MSK → ZEL · ISP1",
-                    "value": "MSK → ZEL · ISP1",
+                    "text": f"MSK {ARROW} ZEL {DOT} ISP1",
+                    "value": f"MSK {ARROW} ZEL {DOT} ISP1",
                 },
                 "query": {
                     "queryType": "host",
@@ -142,428 +461,13 @@ dashboard = {
             }
         ]
     },
-    "panels": [
-        row(1, "Все каналы матрицы", 0),
-        {
-            "id": 2,
-            "type": "stat",
-            "title": "ICMP · last (1 = up)",
-            "description": (
-                "Один запрос: группа матрицы, host /→/, item ICMP. "
-                "Подпись серии — labels.host (видимое имя)."
-            ),
-            "datasource": DS,
-            "gridPos": {"h": 10, "w": 24, "x": 0, "y": 1},
-            "targets": [zbx_target("A", HOSTS_CHANNELS, "ICMP")],
-            "fieldConfig": {
-                "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "unit": "none",
-                    "decimals": 0,
-                    "min": 0,
-                    "max": 1,
-                    "mappings": [
-                        {
-                            "type": "value",
-                            "options": {
-                                "0": {"text": "DOWN", "color": "red", "index": 0},
-                                "1": {"text": "UP", "color": "green", "index": 1},
-                            },
-                        }
-                    ],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "red", "value": None},
-                            {"color": "green", "value": 1},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "auto",
-                "textMode": "value_and_name",
-                "colorMode": "background",
-                "graphMode": "none",
-                "justifyMode": "auto",
-                "wideLayout": True,
-                "showPercentChange": False,
-            },
-        },
-        {
-            "id": 3,
-            "type": "bargauge",
-            "title": "Потери, % · last",
-            "datasource": DS,
-            "gridPos": {"h": 10, "w": 12, "x": 0, "y": 11},
-            "targets": [zbx_target("A", HOSTS_CHANNELS, "Потери")],
-            "fieldConfig": {
-                "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "unit": "percent",
-                    "min": 0,
-                    "max": 100,
-                    "decimals": 1,
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "green", "value": None},
-                            {"color": "yellow", "value": 5},
-                            {"color": "red", "value": 20},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "horizontal",
-                "displayMode": "gradient",
-                "valueMode": "color",
-                "namePlacement": "auto",
-                "showUnfilled": True,
-                "sizing": "auto",
-                "minVizWidth": 8,
-                "minVizHeight": 16,
-                "maxVizHeight": 300,
-            },
-        },
-        {
-            "id": 4,
-            "type": "bargauge",
-            "title": "RTT сред., last",
-            "datasource": DS,
-            "gridPos": {"h": 10, "w": 12, "x": 12, "y": 11},
-            "targets": [zbx_target("A", HOSTS_CHANNELS, "RTT сред.")],
-            "fieldConfig": {
-                "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "unit": "s",
-                    "decimals": 1,
-                    "min": 0,
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "green", "value": None},
-                            {"color": "yellow", "value": 0.05},
-                            {"color": "red", "value": 0.1},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "horizontal",
-                "displayMode": "gradient",
-                "valueMode": "color",
-                "namePlacement": "auto",
-                "showUnfilled": True,
-                "sizing": "auto",
-                "minVizWidth": 8,
-                "minVizHeight": 16,
-                "maxVizHeight": 300,
-            },
-        },
-        row(10, "Выбранный канал: $channel", 21),
-        {
-            "id": 11,
-            "type": "stat",
-            "title": "ICMP",
-            "datasource": DS,
-            "gridPos": {"h": 5, "w": 4, "x": 0, "y": 22},
-            "targets": [zbx_target("A", HOST_SELECTED, "ICMP")],
-            "fieldConfig": {
-                "defaults": {
-                    "displayName": "ICMP",
-                    "mappings": [
-                        {
-                            "type": "value",
-                            "options": {
-                                "0": {"text": "DOWN", "color": "red", "index": 0},
-                                "1": {"text": "UP", "color": "green", "index": 1},
-                            },
-                        }
-                    ],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "red", "value": None},
-                            {"color": "green", "value": 1},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "auto",
-                "textMode": "auto",
-                "colorMode": "background",
-                "graphMode": "none",
-                "justifyMode": "auto",
-            },
-        },
-        {
-            "id": 12,
-            "type": "stat",
-            "title": "Потери",
-            "datasource": DS,
-            "gridPos": {"h": 5, "w": 5, "x": 4, "y": 22},
-            "targets": [zbx_target("A", HOST_SELECTED, "Потери")],
-            "fieldConfig": {
-                "defaults": {
-                    "unit": "percent",
-                    "decimals": 2,
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "green", "value": None},
-                            {"color": "yellow", "value": 5},
-                            {"color": "red", "value": 20},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "auto",
-                "textMode": "auto",
-                "colorMode": "background",
-                "graphMode": "area",
-                "justifyMode": "auto",
-            },
-        },
-        {
-            "id": 13,
-            "type": "stat",
-            "title": "RTT мин.",
-            "datasource": DS,
-            "gridPos": {"h": 5, "w": 5, "x": 9, "y": 22},
-            "targets": [zbx_target("A", HOST_SELECTED, "RTT мин.")],
-            "fieldConfig": {
-                "defaults": {
-                    "unit": "s",
-                    "decimals": 2,
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "green", "value": None},
-                            {"color": "yellow", "value": 0.05},
-                            {"color": "red", "value": 0.1},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "auto",
-                "textMode": "auto",
-                "colorMode": "background",
-                "graphMode": "area",
-                "justifyMode": "auto",
-            },
-        },
-        {
-            "id": 14,
-            "type": "stat",
-            "title": "RTT сред.",
-            "datasource": DS,
-            "gridPos": {"h": 5, "w": 5, "x": 14, "y": 22},
-            "targets": [zbx_target("A", HOST_SELECTED, "RTT сред.")],
-            "fieldConfig": {
-                "defaults": {
-                    "unit": "s",
-                    "decimals": 2,
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "green", "value": None},
-                            {"color": "yellow", "value": 0.05},
-                            {"color": "red", "value": 0.1},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "auto",
-                "textMode": "auto",
-                "colorMode": "background",
-                "graphMode": "area",
-                "justifyMode": "auto",
-            },
-        },
-        {
-            "id": 15,
-            "type": "stat",
-            "title": "RTT макс.",
-            "datasource": DS,
-            "gridPos": {"h": 5, "w": 5, "x": 19, "y": 22},
-            "targets": [zbx_target("A", HOST_SELECTED, "RTT макс.")],
-            "fieldConfig": {
-                "defaults": {
-                    "unit": "s",
-                    "decimals": 2,
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {"color": "green", "value": None},
-                            {"color": "yellow", "value": 0.05},
-                            {"color": "red", "value": 0.1},
-                        ],
-                    },
-                    "color": {"mode": "thresholds"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "reduceOptions": {
-                    "calcs": ["lastNotNull"],
-                    "fields": "",
-                    "values": False,
-                },
-                "orientation": "auto",
-                "textMode": "auto",
-                "colorMode": "background",
-                "graphMode": "area",
-                "justifyMode": "auto",
-            },
-        },
-        {
-            "id": 16,
-            "type": "timeseries",
-            "title": "$channel · ICMP и потери",
-            "datasource": DS,
-            "gridPos": {"h": 9, "w": 12, "x": 0, "y": 27},
-            "targets": [
-                zbx_target("A", HOST_SELECTED, "ICMP", alias="$__zbx_item"),
-                zbx_target("B", HOST_SELECTED, "Потери", alias="$__zbx_item"),
-            ],
-            "fieldConfig": {
-                "defaults": {
-                    "custom": {
-                        "drawStyle": "line",
-                        "lineInterpolation": "smooth",
-                        "lineWidth": 1,
-                        "fillOpacity": 10,
-                        "showPoints": "never",
-                        "spanNulls": False,
-                        "axisPlacement": "auto",
-                    },
-                    "color": {"mode": "palette-classic"},
-                },
-                "overrides": [
-                    {
-                        "matcher": {
-                            "id": "byName",
-                            "options": "Потери",
-                        },
-                        "properties": [
-                            {
-                                "id": "unit",
-                                "value": "percent",
-                            },
-                            {
-                                "id": "custom.axisPlacement",
-                                "value": "right",
-                            },
-                        ],
-                    }
-                ],
-            },
-            "options": {
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": True,
-                    "calcs": ["lastNotNull"],
-                },
-                "tooltip": {"mode": "multi", "sort": "none"},
-            },
-        },
-        {
-            "id": 17,
-            "type": "timeseries",
-            "title": "$channel · RTT",
-            "datasource": DS,
-            "gridPos": {"h": 9, "w": 12, "x": 12, "y": 27},
-            "targets": [
-                zbx_target("A", HOST_SELECTED, "/^RTT /", alias="$__zbx_item")
-            ],
-            "fieldConfig": {
-                "defaults": {
-                    "unit": "s",
-                    "custom": {
-                        "drawStyle": "line",
-                        "lineInterpolation": "smooth",
-                        "lineWidth": 1,
-                        "fillOpacity": 8,
-                        "showPoints": "never",
-                        "spanNulls": False,
-                        "axisPlacement": "auto",
-                    },
-                    "color": {"mode": "palette-classic"},
-                },
-                "overrides": [],
-            },
-            "options": {
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": True,
-                    "calcs": ["lastNotNull", "max"],
-                },
-                "tooltip": {"mode": "multi", "sort": "none"},
-            },
-        },
-    ],
+    "panels": panels,
 }
 
 payload = {
     "dashboard": dashboard,
     "overwrite": True,
-    "message": "VPN matrix: видимые имена Zabbix, группа Network / VPN channels matrix",
+    "message": "VPN matrix: квадратные ячейки ISP1/ISP2 как в Zabbix",
 }
 
 out_dash = Path(__file__).with_name("vpn-matrix-dashboard.json")
@@ -576,4 +480,4 @@ out_api.write_text(
     json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
     encoding="utf-8",
 )
-print(f"wrote {out_dash} and {out_api}")
+print(f"wrote {out_dash} ({len(panels)} panels) and {out_api}")

@@ -40,7 +40,7 @@ uid `vpn-matrix`, файлы `grafana/`:
 | `build_vpn_matrix_dashboard.py` | пересборка |
 | `import-vpn-matrix.sh` | обёртка API |
 
-Панели: ICMP/потери/RTT по всем каналам (`host` `/→/`), переменная **Канал**, детализация `$channel`.
+Панели: квадратная матрица 5×5 как в Zabbix (APR/MSK/ZEL/KRG/DLP), в ячейке ISP1 и ISP2 (Потери %), диагональ «—», ниже графики `$channel`.
 
 Сырой JSON:  
 https://raw.githubusercontent.com/DukerDenial/maks/cursor/vpn-matrix-dashboard-f398/grafana/vpn-matrix-dashboard.json
