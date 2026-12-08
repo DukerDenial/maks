@@ -56,7 +56,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**VPN · ИНТЕРФЕЙСЫ ASA / SNMP ifOperStatus**  \nAPR: окно 60 с · MSK/ZEL/KRG/DLP: окно 2 мин",
+                "content": "<div style=\"text-align:center\"><b>VPN · ИНТЕРФЕЙСЫ ASA / SNMP ifOperStatus</b><br>APR: окно 60 с · MSK/ZEL/KRG/DLP: окно 2 мин</div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -93,7 +93,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**APR · интерфейсы VPN · окно 60 с**",
+                "content": "<div style=\"text-align:center\"><b>APR · интерфейсы VPN · окно 60 с</b></div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -108,8 +108,8 @@
         "kind": "Panel",
         "spec": {
           "id": 3,
-          "title": "MSK · ISP1 · 10.255.255.32",
-          "description": "APR APR-WH-DC-FW-1:1 → MSK ISP1 overlay 10.255.255.32",
+          "title": "",
+          "description": "MSK · ISP1 · 10.255.255.32",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -136,10 +136,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.32/"
+                          "filter": "/MSK\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.32|MSK\\ →\\ APR\\ ·\\ ISP1|TEST\\ ·\\ MSK\\ ISP1|TEST\\ ·\\ APR\\ MSK\\ ISP1|10\\.255\\.255\\.32/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -150,10 +150,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -201,11 +201,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP1 · 10.255.255.32",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -214,17 +219,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -234,12 +239,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -257,8 +266,8 @@
         "kind": "Panel",
         "spec": {
           "id": 4,
-          "title": "ZEL · ISP1 · 10.255.255.21",
-          "description": "APR APR-WH-DC-FW-1:1 → ZEL ISP1 overlay 10.255.255.21",
+          "title": "",
+          "description": "ZEL · ISP1 · 10.255.255.21",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -285,10 +294,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.21/"
+                          "filter": "/ZEL\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.21|ZEL\\ →\\ APR\\ ·\\ ISP1|TEST\\ ·\\ ZEL\\ ISP1|TEST\\ ·\\ APR\\ ZEL\\ ISP1|10\\.255\\.255\\.21/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -299,10 +308,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -350,11 +359,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP1 · 10.255.255.21",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -363,17 +377,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -383,12 +397,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -406,8 +424,8 @@
         "kind": "Panel",
         "spec": {
           "id": 5,
-          "title": "KRG · ISP1 · 10.255.255.65",
-          "description": "APR APR-WH-DC-FW-1:1 → KRG ISP1 overlay 10.255.255.65",
+          "title": "",
+          "description": "KRG · ISP1 · 10.255.255.65",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -434,10 +452,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.65/"
+                          "filter": "/KRG\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.65|KRG\\ →\\ APR\\ ·\\ ISP1|TEST\\ ·\\ KRG\\ ISP1|TEST\\ ·\\ APR\\ KRG\\ ISP1|10\\.255\\.255\\.65/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -448,10 +466,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -499,11 +517,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP1 · 10.255.255.65",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -512,17 +535,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -532,12 +555,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -555,8 +582,8 @@
         "kind": "Panel",
         "spec": {
           "id": 6,
-          "title": "DLP · ISP1 · 10.255.255.44",
-          "description": "APR APR-WH-DC-FW-1:1 → DLP ISP1 overlay 10.255.255.44",
+          "title": "",
+          "description": "DLP · ISP1 · 10.255.255.44",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -583,10 +610,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.44/"
+                          "filter": "/DLP\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.44|DLP\\ →\\ APR\\ ·\\ ISP1|TEST\\ ·\\ DLP\\ ISP1|TEST\\ ·\\ APR\\ DLP\\ ISP1|10\\.255\\.255\\.44/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -597,10 +624,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -648,11 +675,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP1 · 10.255.255.44",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -661,17 +693,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -681,12 +713,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -704,8 +740,8 @@
         "kind": "Panel",
         "spec": {
           "id": 7,
-          "title": "MSK · ISP2 · 10.255.255.34",
-          "description": "APR APR-WH-DC-FW-1:1 → MSK ISP2 overlay 10.255.255.34",
+          "title": "",
+          "description": "MSK · ISP2 · 10.255.255.34",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -732,10 +768,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.34/"
+                          "filter": "/MSK\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.34|MSK\\ →\\ APR\\ ·\\ ISP2|TEST\\ ·\\ MSK\\ ISP2|TEST\\ ·\\ APR\\ MSK\\ ISP2|10\\.255\\.255\\.34/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -746,10 +782,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -797,11 +833,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP2 · 10.255.255.34",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -810,17 +851,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -830,12 +871,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -853,8 +898,8 @@
         "kind": "Panel",
         "spec": {
           "id": 8,
-          "title": "ZEL · ISP2 · 10.255.255.23",
-          "description": "APR APR-WH-DC-FW-1:1 → ZEL ISP2 overlay 10.255.255.23",
+          "title": "",
+          "description": "ZEL · ISP2 · 10.255.255.23",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -881,10 +926,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.23/"
+                          "filter": "/ZEL\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.23|ZEL\\ →\\ APR\\ ·\\ ISP2|TEST\\ ·\\ ZEL\\ ISP2|TEST\\ ·\\ APR\\ ZEL\\ ISP2|10\\.255\\.255\\.23/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -895,10 +940,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -946,11 +991,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP2 · 10.255.255.23",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -959,17 +1009,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -979,12 +1029,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1002,8 +1056,8 @@
         "kind": "Panel",
         "spec": {
           "id": 9,
-          "title": "KRG · ISP2 · 10.255.255.67",
-          "description": "APR APR-WH-DC-FW-1:1 → KRG ISP2 overlay 10.255.255.67",
+          "title": "",
+          "description": "KRG · ISP2 · 10.255.255.67",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1030,10 +1084,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.67/"
+                          "filter": "/KRG\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.67|KRG\\ →\\ APR\\ ·\\ ISP2|TEST\\ ·\\ KRG\\ ISP2|TEST\\ ·\\ APR\\ KRG\\ ISP2|10\\.255\\.255\\.67/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1044,10 +1098,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -1095,11 +1149,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP2 · 10.255.255.67",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -1108,17 +1167,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -1128,12 +1187,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1151,8 +1214,8 @@
         "kind": "Panel",
         "spec": {
           "id": 10,
-          "title": "DLP · ISP2 · 10.255.255.46",
-          "description": "APR APR-WH-DC-FW-1:1 → DLP ISP2 overlay 10.255.255.46",
+          "title": "",
+          "description": "DLP · ISP2 · 10.255.255.46",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1179,10 +1242,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "APR-WH-DC-FW-1:1"
+                          "filter": "/APR-WH-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.46/"
+                          "filter": "/DLP\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.46|DLP\\ →\\ APR\\ ·\\ ISP2|TEST\\ ·\\ DLP\\ ISP2|TEST\\ ·\\ APR\\ DLP\\ ISP2|10\\.255\\.255\\.46/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1193,10 +1256,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -1244,11 +1307,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP2 · 10.255.255.46",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -1257,17 +1325,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -1277,12 +1345,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1322,7 +1394,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**MSK · интерфейсы VPN · окно 2 мин**",
+                "content": "<div style=\"text-align:center\"><b>MSK · интерфейсы VPN · окно 2 мин</b></div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -1337,8 +1409,8 @@
         "kind": "Panel",
         "spec": {
           "id": 12,
-          "title": "APR · ISP1 · 10.255.255.33",
-          "description": "MSK MSK-TW-DC-FW-1 → APR ISP1 overlay 10.255.255.33",
+          "title": "",
+          "description": "APR · ISP1 · 10.255.255.33",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1365,10 +1437,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.33/"
+                          "filter": "/APR\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.33|APR\\ →\\ MSK\\ ·\\ ISP1|TEST\\ ·\\ APR\\ ISP1|TEST\\ ·\\ MSK\\ APR\\ ISP1|10\\.255\\.255\\.33/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1379,10 +1451,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -1430,11 +1502,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP1 · 10.255.255.33",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -1443,17 +1520,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -1463,12 +1540,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1486,8 +1567,8 @@
         "kind": "Panel",
         "spec": {
           "id": 13,
-          "title": "ZEL · ISP1 · 10.255.255.16",
-          "description": "MSK MSK-TW-DC-FW-1 → ZEL ISP1 overlay 10.255.255.16",
+          "title": "",
+          "description": "ZEL · ISP1 · 10.255.255.16",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1514,10 +1595,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.16/"
+                          "filter": "/ZEL\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.16|ZEL\\ →\\ MSK\\ ·\\ ISP1|TEST\\ ·\\ ZEL\\ ISP1|TEST\\ ·\\ MSK\\ ZEL\\ ISP1|10\\.255\\.255\\.16/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1528,10 +1609,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -1579,11 +1660,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP1 · 10.255.255.16",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -1592,17 +1678,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -1612,12 +1698,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1635,8 +1725,8 @@
         "kind": "Panel",
         "spec": {
           "id": 14,
-          "title": "KRG · ISP1 · 10.255.255.70",
-          "description": "MSK MSK-TW-DC-FW-1 → KRG ISP1 overlay 10.255.255.70",
+          "title": "",
+          "description": "KRG · ISP1 · 10.255.255.70",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1663,10 +1753,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.70/"
+                          "filter": "/KRG\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.70|KRG\\ →\\ MSK\\ ·\\ ISP1|TEST\\ ·\\ KRG\\ ISP1|TEST\\ ·\\ MSK\\ KRG\\ ISP1|10\\.255\\.255\\.70/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1677,10 +1767,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -1728,11 +1818,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP1 · 10.255.255.70",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -1741,17 +1836,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -1761,12 +1856,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1784,8 +1883,8 @@
         "kind": "Panel",
         "spec": {
           "id": 15,
-          "title": "DLP · ISP1 · 10.255.255.83",
-          "description": "MSK MSK-TW-DC-FW-1 → DLP ISP1 overlay 10.255.255.83",
+          "title": "",
+          "description": "DLP · ISP1 · 10.255.255.83",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1812,10 +1911,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.83/"
+                          "filter": "/DLP\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.83|DLP\\ →\\ MSK\\ ·\\ ISP1|TEST\\ ·\\ DLP\\ ISP1|TEST\\ ·\\ MSK\\ DLP\\ ISP1|10\\.255\\.255\\.83/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1826,10 +1925,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -1877,11 +1976,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP1 · 10.255.255.83",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -1890,17 +1994,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -1910,12 +2014,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -1933,8 +2041,8 @@
         "kind": "Panel",
         "spec": {
           "id": 16,
-          "title": "APR · ISP2 · 10.255.255.35",
-          "description": "MSK MSK-TW-DC-FW-1 → APR ISP2 overlay 10.255.255.35",
+          "title": "",
+          "description": "APR · ISP2 · 10.255.255.35",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1961,10 +2069,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.35/"
+                          "filter": "/APR\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.35|APR\\ →\\ MSK\\ ·\\ ISP2|TEST\\ ·\\ APR\\ ISP2|TEST\\ ·\\ MSK\\ APR\\ ISP2|10\\.255\\.255\\.35/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -1975,10 +2083,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -2026,11 +2134,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP2 · 10.255.255.35",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -2039,17 +2152,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -2059,12 +2172,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -2082,8 +2199,8 @@
         "kind": "Panel",
         "spec": {
           "id": 17,
-          "title": "ZEL · ISP2 · 10.255.255.18",
-          "description": "MSK MSK-TW-DC-FW-1 → ZEL ISP2 overlay 10.255.255.18",
+          "title": "",
+          "description": "ZEL · ISP2 · 10.255.255.18",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2110,10 +2227,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.18/"
+                          "filter": "/ZEL\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.18|ZEL\\ →\\ MSK\\ ·\\ ISP2|TEST\\ ·\\ ZEL\\ ISP2|TEST\\ ·\\ MSK\\ ZEL\\ ISP2|10\\.255\\.255\\.18/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -2124,10 +2241,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -2175,11 +2292,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP2 · 10.255.255.18",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -2188,17 +2310,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -2208,12 +2330,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -2231,8 +2357,8 @@
         "kind": "Panel",
         "spec": {
           "id": 18,
-          "title": "KRG · ISP2 · 10.255.255.68",
-          "description": "MSK MSK-TW-DC-FW-1 → KRG ISP2 overlay 10.255.255.68",
+          "title": "",
+          "description": "KRG · ISP2 · 10.255.255.68",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2259,10 +2385,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.68/"
+                          "filter": "/KRG\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.68|KRG\\ →\\ MSK\\ ·\\ ISP2|TEST\\ ·\\ KRG\\ ISP2|TEST\\ ·\\ MSK\\ KRG\\ ISP2|10\\.255\\.255\\.68/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -2273,10 +2399,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -2324,11 +2450,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP2 · 10.255.255.68",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -2337,17 +2468,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -2357,12 +2488,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -2380,8 +2515,8 @@
         "kind": "Panel",
         "spec": {
           "id": 19,
-          "title": "DLP · ISP2 · 10.255.255.85",
-          "description": "MSK MSK-TW-DC-FW-1 → DLP ISP2 overlay 10.255.255.85",
+          "title": "",
+          "description": "DLP · ISP2 · 10.255.255.85",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2408,10 +2543,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.85/"
+                          "filter": "/DLP\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.85|DLP\\ →\\ MSK\\ ·\\ ISP2|TEST\\ ·\\ DLP\\ ISP2|TEST\\ ·\\ MSK\\ DLP\\ ISP2|10\\.255\\.255\\.85/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -2422,10 +2557,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -2473,11 +2608,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP2 · 10.255.255.85",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -2486,17 +2626,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -2506,12 +2646,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -2529,8 +2673,8 @@
         "kind": "Panel",
         "spec": {
           "id": 20,
-          "title": "MSK · запросы SNMP / 2 мин",
-          "description": "MSK-TW-DC-FW-1",
+          "title": "",
+          "description": "MSK · запросы SNMP / 2 мин",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2557,10 +2701,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "MSK-TW-DC-FW-1"
+                          "filter": "/MSK-TW-DC-FW/"
                         },
                         "item": {
-                          "filter": "/запросы SNMP/"
+                          "filter": "/MSK\\ ·\\ запросы\\ SNMP\\ /\\ 2\\ мин|MSK\\ ·\\ запросы\\ SNMP|запросы SNMP/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -2571,7 +2715,7 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
                           "useZabbixValueMapping": false
@@ -2623,18 +2767,23 @@
                 },
                 "showPercentChange": false,
                 "textMode": "value_and_name",
-                "wideLayout": true
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 18
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · запросы SNMP / 2 мин",
                   "unit": "none",
                   "noValue": "нет данных",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": 0,
-                        "color": "#1b2838"
+                        "value": null,
+                        "color": "#1a2332"
                       }
                     ]
                   },
@@ -2674,7 +2823,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**ZEL · интерфейсы VPN · окно 2 мин**",
+                "content": "<div style=\"text-align:center\"><b>ZEL · интерфейсы VPN · окно 2 мин</b></div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -2689,8 +2838,8 @@
         "kind": "Panel",
         "spec": {
           "id": 22,
-          "title": "APR · ISP1 · 10.255.255.20",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → APR ISP1 overlay 10.255.255.20",
+          "title": "",
+          "description": "APR · ISP1 · 10.255.255.20",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2717,10 +2866,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.20/"
+                          "filter": "/APR\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.20|APR\\ →\\ ZEL\\ ·\\ ISP1|TEST\\ ·\\ APR\\ ISP1|TEST\\ ·\\ ZEL\\ APR\\ ISP1|10\\.255\\.255\\.20/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -2731,10 +2880,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -2782,11 +2931,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP1 · 10.255.255.20",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -2795,17 +2949,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -2815,12 +2969,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -2838,8 +2996,8 @@
         "kind": "Panel",
         "spec": {
           "id": 23,
-          "title": "MSK · ISP1 · 10.255.255.17",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → MSK ISP1 overlay 10.255.255.17",
+          "title": "",
+          "description": "MSK · ISP1 · 10.255.255.17",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2866,10 +3024,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.17/"
+                          "filter": "/MSK\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.17|MSK\\ →\\ ZEL\\ ·\\ ISP1|TEST\\ ·\\ MSK\\ ISP1|TEST\\ ·\\ ZEL\\ MSK\\ ISP1|10\\.255\\.255\\.17/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -2880,10 +3038,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -2931,11 +3089,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP1 · 10.255.255.17",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -2944,17 +3107,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -2964,12 +3127,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -2987,8 +3154,8 @@
         "kind": "Panel",
         "spec": {
           "id": 24,
-          "title": "KRG · ISP1 · 10.255.255.77",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → KRG ISP1 overlay 10.255.255.77",
+          "title": "",
+          "description": "KRG · ISP1 · 10.255.255.77",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3015,10 +3182,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.77/"
+                          "filter": "/KRG\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.77|KRG\\ →\\ ZEL\\ ·\\ ISP1|TEST\\ ·\\ KRG\\ ISP1|TEST\\ ·\\ ZEL\\ KRG\\ ISP1|10\\.255\\.255\\.77/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3029,10 +3196,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -3080,11 +3247,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP1 · 10.255.255.77",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -3093,17 +3265,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -3113,12 +3285,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -3136,8 +3312,8 @@
         "kind": "Panel",
         "spec": {
           "id": 25,
-          "title": "DLP · ISP1 · 10.255.255.48",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → DLP ISP1 overlay 10.255.255.48",
+          "title": "",
+          "description": "DLP · ISP1 · 10.255.255.48",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3164,10 +3340,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.48/"
+                          "filter": "/DLP\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.48|DLP\\ →\\ ZEL\\ ·\\ ISP1|TEST\\ ·\\ DLP\\ ISP1|TEST\\ ·\\ ZEL\\ DLP\\ ISP1|10\\.255\\.255\\.48/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3178,10 +3354,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -3229,11 +3405,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP1 · 10.255.255.48",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -3242,17 +3423,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -3262,12 +3443,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -3285,8 +3470,8 @@
         "kind": "Panel",
         "spec": {
           "id": 26,
-          "title": "APR · ISP2 · 10.255.255.22",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → APR ISP2 overlay 10.255.255.22",
+          "title": "",
+          "description": "APR · ISP2 · 10.255.255.22",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3313,10 +3498,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.22/"
+                          "filter": "/APR\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.22|APR\\ →\\ ZEL\\ ·\\ ISP2|TEST\\ ·\\ APR\\ ISP2|TEST\\ ·\\ ZEL\\ APR\\ ISP2|10\\.255\\.255\\.22/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3327,10 +3512,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -3378,11 +3563,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP2 · 10.255.255.22",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -3391,17 +3581,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -3411,12 +3601,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -3434,8 +3628,8 @@
         "kind": "Panel",
         "spec": {
           "id": 27,
-          "title": "MSK · ISP2 · 10.255.255.19",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → MSK ISP2 overlay 10.255.255.19",
+          "title": "",
+          "description": "MSK · ISP2 · 10.255.255.19",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3462,10 +3656,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.19/"
+                          "filter": "/MSK\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.19|MSK\\ →\\ ZEL\\ ·\\ ISP2|TEST\\ ·\\ MSK\\ ISP2|TEST\\ ·\\ ZEL\\ MSK\\ ISP2|10\\.255\\.255\\.19/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3476,10 +3670,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -3527,11 +3721,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP2 · 10.255.255.19",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -3540,17 +3739,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -3560,12 +3759,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -3583,8 +3786,8 @@
         "kind": "Panel",
         "spec": {
           "id": 28,
-          "title": "KRG · ISP2 · 10.255.255.79",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → KRG ISP2 overlay 10.255.255.79",
+          "title": "",
+          "description": "KRG · ISP2 · 10.255.255.79",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3611,10 +3814,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.79/"
+                          "filter": "/KRG\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.79|KRG\\ →\\ ZEL\\ ·\\ ISP2|TEST\\ ·\\ KRG\\ ISP2|TEST\\ ·\\ ZEL\\ KRG\\ ISP2|10\\.255\\.255\\.79/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3625,10 +3828,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -3676,11 +3879,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP2 · 10.255.255.79",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -3689,17 +3897,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -3709,12 +3917,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -3732,8 +3944,8 @@
         "kind": "Panel",
         "spec": {
           "id": 29,
-          "title": "DLP · ISP2 · 10.255.255.50",
-          "description": "ZEL ZEL-PL1-DC-F1-FW-1:1 → DLP ISP2 overlay 10.255.255.50",
+          "title": "",
+          "description": "DLP · ISP2 · 10.255.255.50",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3760,10 +3972,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.50/"
+                          "filter": "/DLP\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.50|DLP\\ →\\ ZEL\\ ·\\ ISP2|TEST\\ ·\\ DLP\\ ISP2|TEST\\ ·\\ ZEL\\ DLP\\ ISP2|10\\.255\\.255\\.50/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3774,10 +3986,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -3825,11 +4037,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP2 · 10.255.255.50",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -3838,17 +4055,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -3858,12 +4075,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -3881,8 +4102,8 @@
         "kind": "Panel",
         "spec": {
           "id": 30,
-          "title": "ZEL · запросы SNMP / 2 мин",
-          "description": "ZEL-PL1-DC-F1-FW-1:1",
+          "title": "",
+          "description": "ZEL · запросы SNMP / 2 мин",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -3909,10 +4130,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "ZEL-PL1-DC-F1-FW-1:1"
+                          "filter": "/ZEL-PL1-DC-F1-FW/"
                         },
                         "item": {
-                          "filter": "/запросы SNMP/"
+                          "filter": "/ZEL\\ ·\\ запросы\\ SNMP\\ /\\ 2\\ мин|ZEL\\ ·\\ запросы\\ SNMP|запросы SNMP/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -3923,7 +4144,7 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
                           "useZabbixValueMapping": false
@@ -3975,18 +4196,23 @@
                 },
                 "showPercentChange": false,
                 "textMode": "value_and_name",
-                "wideLayout": true
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 18
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · запросы SNMP / 2 мин",
                   "unit": "none",
                   "noValue": "нет данных",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": 0,
-                        "color": "#1b2838"
+                        "value": null,
+                        "color": "#1a2332"
                       }
                     ]
                   },
@@ -4026,7 +4252,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**KRG · интерфейсы VPN · окно 2 мин**",
+                "content": "<div style=\"text-align:center\"><b>KRG · интерфейсы VPN · окно 2 мин</b></div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -4041,8 +4267,8 @@
         "kind": "Panel",
         "spec": {
           "id": 32,
-          "title": "APR · ISP1 · 10.255.255.64",
-          "description": "KRG KRG-PL1-DC-FW:1 → APR ISP1 overlay 10.255.255.64",
+          "title": "",
+          "description": "APR · ISP1 · 10.255.255.64",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4069,10 +4295,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.64/"
+                          "filter": "/APR\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.64|APR\\ →\\ KRG\\ ·\\ ISP1|TEST\\ ·\\ APR\\ ISP1|TEST\\ ·\\ KRG\\ APR\\ ISP1|10\\.255\\.255\\.64/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4083,10 +4309,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -4134,11 +4360,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP1 · 10.255.255.64",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -4147,17 +4378,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -4167,12 +4398,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -4190,8 +4425,8 @@
         "kind": "Panel",
         "spec": {
           "id": 33,
-          "title": "MSK · ISP1 · 10.255.255.71",
-          "description": "KRG KRG-PL1-DC-FW:1 → MSK ISP1 overlay 10.255.255.71",
+          "title": "",
+          "description": "MSK · ISP1 · 10.255.255.71",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4218,10 +4453,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.71/"
+                          "filter": "/MSK\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.71|MSK\\ →\\ KRG\\ ·\\ ISP1|TEST\\ ·\\ MSK\\ ISP1|TEST\\ ·\\ KRG\\ MSK\\ ISP1|10\\.255\\.255\\.71/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4232,10 +4467,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -4283,11 +4518,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP1 · 10.255.255.71",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -4296,17 +4536,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -4316,12 +4556,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -4339,8 +4583,8 @@
         "kind": "Panel",
         "spec": {
           "id": 34,
-          "title": "ZEL · ISP1 · 10.255.255.76",
-          "description": "KRG KRG-PL1-DC-FW:1 → ZEL ISP1 overlay 10.255.255.76",
+          "title": "",
+          "description": "ZEL · ISP1 · 10.255.255.76",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4367,10 +4611,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.76/"
+                          "filter": "/ZEL\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.76|ZEL\\ →\\ KRG\\ ·\\ ISP1|TEST\\ ·\\ ZEL\\ ISP1|TEST\\ ·\\ KRG\\ ZEL\\ ISP1|10\\.255\\.255\\.76/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4381,10 +4625,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -4432,11 +4676,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP1 · 10.255.255.76",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -4445,17 +4694,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -4465,12 +4714,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -4488,8 +4741,8 @@
         "kind": "Panel",
         "spec": {
           "id": 35,
-          "title": "DLP · ISP1 · 10.255.255.72",
-          "description": "KRG KRG-PL1-DC-FW:1 → DLP ISP1 overlay 10.255.255.72",
+          "title": "",
+          "description": "DLP · ISP1 · 10.255.255.72",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4516,10 +4769,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.72/"
+                          "filter": "/DLP\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.72|DLP\\ →\\ KRG\\ ·\\ ISP1|TEST\\ ·\\ DLP\\ ISP1|TEST\\ ·\\ KRG\\ DLP\\ ISP1|10\\.255\\.255\\.72/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4530,10 +4783,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -4581,11 +4834,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP1 · 10.255.255.72",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -4594,17 +4852,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -4614,12 +4872,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -4637,8 +4899,8 @@
         "kind": "Panel",
         "spec": {
           "id": 36,
-          "title": "APR · ISP2 · 10.255.255.66",
-          "description": "KRG KRG-PL1-DC-FW:1 → APR ISP2 overlay 10.255.255.66",
+          "title": "",
+          "description": "APR · ISP2 · 10.255.255.66",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4665,10 +4927,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.66/"
+                          "filter": "/APR\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.66|APR\\ →\\ KRG\\ ·\\ ISP2|TEST\\ ·\\ APR\\ ISP2|TEST\\ ·\\ KRG\\ APR\\ ISP2|10\\.255\\.255\\.66/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4679,10 +4941,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -4730,11 +4992,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP2 · 10.255.255.66",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -4743,17 +5010,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -4763,12 +5030,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -4786,8 +5057,8 @@
         "kind": "Panel",
         "spec": {
           "id": 37,
-          "title": "MSK · ISP2 · 10.255.255.69",
-          "description": "KRG KRG-PL1-DC-FW:1 → MSK ISP2 overlay 10.255.255.69",
+          "title": "",
+          "description": "MSK · ISP2 · 10.255.255.69",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4814,10 +5085,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.69/"
+                          "filter": "/MSK\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.69|MSK\\ →\\ KRG\\ ·\\ ISP2|TEST\\ ·\\ MSK\\ ISP2|TEST\\ ·\\ KRG\\ MSK\\ ISP2|10\\.255\\.255\\.69/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4828,10 +5099,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -4879,11 +5150,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP2 · 10.255.255.69",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -4892,17 +5168,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -4912,12 +5188,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -4935,8 +5215,8 @@
         "kind": "Panel",
         "spec": {
           "id": 38,
-          "title": "ZEL · ISP2 · 10.255.255.78",
-          "description": "KRG KRG-PL1-DC-FW:1 → ZEL ISP2 overlay 10.255.255.78",
+          "title": "",
+          "description": "ZEL · ISP2 · 10.255.255.78",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -4963,10 +5243,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.78/"
+                          "filter": "/ZEL\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.78|ZEL\\ →\\ KRG\\ ·\\ ISP2|TEST\\ ·\\ ZEL\\ ISP2|TEST\\ ·\\ KRG\\ ZEL\\ ISP2|10\\.255\\.255\\.78/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -4977,10 +5257,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -5028,11 +5308,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP2 · 10.255.255.78",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -5041,17 +5326,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -5061,12 +5346,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -5084,8 +5373,8 @@
         "kind": "Panel",
         "spec": {
           "id": 39,
-          "title": "DLP · ISP2 · 10.255.255.74",
-          "description": "KRG KRG-PL1-DC-FW:1 → DLP ISP2 overlay 10.255.255.74",
+          "title": "",
+          "description": "DLP · ISP2 · 10.255.255.74",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -5112,10 +5401,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.74/"
+                          "filter": "/DLP\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.74|DLP\\ →\\ KRG\\ ·\\ ISP2|TEST\\ ·\\ DLP\\ ISP2|TEST\\ ·\\ KRG\\ DLP\\ ISP2|10\\.255\\.255\\.74/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -5126,10 +5415,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -5177,11 +5466,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · ISP2 · 10.255.255.74",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -5190,17 +5484,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -5210,12 +5504,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -5233,8 +5531,8 @@
         "kind": "Panel",
         "spec": {
           "id": 40,
-          "title": "KRG · запросы SNMP / 2 мин",
-          "description": "KRG-PL1-DC-FW:1",
+          "title": "",
+          "description": "KRG · запросы SNMP / 2 мин",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -5261,10 +5559,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "KRG-PL1-DC-FW:1"
+                          "filter": "/KRG-PL1-DC-FW/"
                         },
                         "item": {
-                          "filter": "/запросы SNMP/"
+                          "filter": "/KRG\\ ·\\ запросы\\ SNMP\\ /\\ 2\\ мин|KRG\\ ·\\ запросы\\ SNMP|запросы SNMP/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -5275,7 +5573,7 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
                           "useZabbixValueMapping": false
@@ -5327,18 +5625,23 @@
                 },
                 "showPercentChange": false,
                 "textMode": "value_and_name",
-                "wideLayout": true
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 18
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · запросы SNMP / 2 мин",
                   "unit": "none",
                   "noValue": "нет данных",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": 0,
-                        "color": "#1b2838"
+                        "value": null,
+                        "color": "#1a2332"
                       }
                     ]
                   },
@@ -5378,7 +5681,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**DLP · интерфейсы VPN · окно 2 мин**",
+                "content": "<div style=\"text-align:center\"><b>DLP · интерфейсы VPN · окно 2 мин</b></div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -5393,8 +5696,8 @@
         "kind": "Panel",
         "spec": {
           "id": 42,
-          "title": "APR · ISP1 · 10.255.255.45",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → APR ISP1 overlay 10.255.255.45",
+          "title": "",
+          "description": "APR · ISP1 · 10.255.255.45",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -5421,10 +5724,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.45/"
+                          "filter": "/APR\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.45|APR\\ →\\ DLP\\ ·\\ ISP1|TEST\\ ·\\ APR\\ ISP1|TEST\\ ·\\ DLP\\ APR\\ ISP1|10\\.255\\.255\\.45/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -5435,10 +5738,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -5486,11 +5789,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP1 · 10.255.255.45",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -5499,17 +5807,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -5519,12 +5827,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -5542,8 +5854,8 @@
         "kind": "Panel",
         "spec": {
           "id": 43,
-          "title": "MSK · ISP1 · 10.255.255.82",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → MSK ISP1 overlay 10.255.255.82",
+          "title": "",
+          "description": "MSK · ISP1 · 10.255.255.82",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -5570,10 +5882,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.82/"
+                          "filter": "/MSK\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.82|MSK\\ →\\ DLP\\ ·\\ ISP1|TEST\\ ·\\ MSK\\ ISP1|TEST\\ ·\\ DLP\\ MSK\\ ISP1|10\\.255\\.255\\.82/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -5584,10 +5896,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -5635,11 +5947,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP1 · 10.255.255.82",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -5648,17 +5965,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -5668,12 +5985,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -5691,8 +6012,8 @@
         "kind": "Panel",
         "spec": {
           "id": 44,
-          "title": "ZEL · ISP1 · 10.255.255.49",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → ZEL ISP1 overlay 10.255.255.49",
+          "title": "",
+          "description": "ZEL · ISP1 · 10.255.255.49",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -5719,10 +6040,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.49/"
+                          "filter": "/ZEL\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.49|ZEL\\ →\\ DLP\\ ·\\ ISP1|TEST\\ ·\\ ZEL\\ ISP1|TEST\\ ·\\ DLP\\ ZEL\\ ISP1|10\\.255\\.255\\.49/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -5733,10 +6054,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -5784,11 +6105,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP1 · 10.255.255.49",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -5797,17 +6123,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -5817,12 +6143,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -5840,8 +6170,8 @@
         "kind": "Panel",
         "spec": {
           "id": 45,
-          "title": "KRG · ISP1 · 10.255.255.73",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → KRG ISP1 overlay 10.255.255.73",
+          "title": "",
+          "description": "KRG · ISP1 · 10.255.255.73",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -5868,10 +6198,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.73/"
+                          "filter": "/KRG\\ ·\\ ISP1\\ ·\\ 10\\.255\\.255\\.73|KRG\\ →\\ DLP\\ ·\\ ISP1|TEST\\ ·\\ KRG\\ ISP1|TEST\\ ·\\ DLP\\ KRG\\ ISP1|10\\.255\\.255\\.73/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -5882,10 +6212,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -5933,11 +6263,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP1 · 10.255.255.73",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -5946,17 +6281,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -5966,12 +6301,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -5989,8 +6328,8 @@
         "kind": "Panel",
         "spec": {
           "id": 46,
-          "title": "APR · ISP2 · 10.255.255.47",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → APR ISP2 overlay 10.255.255.47",
+          "title": "",
+          "description": "APR · ISP2 · 10.255.255.47",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -6017,10 +6356,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.47/"
+                          "filter": "/APR\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.47|APR\\ →\\ DLP\\ ·\\ ISP2|TEST\\ ·\\ APR\\ ISP2|TEST\\ ·\\ DLP\\ APR\\ ISP2|10\\.255\\.255\\.47/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -6031,10 +6370,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -6082,11 +6421,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "APR · ISP2 · 10.255.255.47",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -6095,17 +6439,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -6115,12 +6459,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -6138,8 +6486,8 @@
         "kind": "Panel",
         "spec": {
           "id": 47,
-          "title": "MSK · ISP2 · 10.255.255.84",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → MSK ISP2 overlay 10.255.255.84",
+          "title": "",
+          "description": "MSK · ISP2 · 10.255.255.84",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -6166,10 +6514,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.84/"
+                          "filter": "/MSK\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.84|MSK\\ →\\ DLP\\ ·\\ ISP2|TEST\\ ·\\ MSK\\ ISP2|TEST\\ ·\\ DLP\\ MSK\\ ISP2|10\\.255\\.255\\.84/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -6180,10 +6528,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -6231,11 +6579,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "MSK · ISP2 · 10.255.255.84",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -6244,17 +6597,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -6264,12 +6617,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -6287,8 +6644,8 @@
         "kind": "Panel",
         "spec": {
           "id": 48,
-          "title": "ZEL · ISP2 · 10.255.255.51",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → ZEL ISP2 overlay 10.255.255.51",
+          "title": "",
+          "description": "ZEL · ISP2 · 10.255.255.51",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -6315,10 +6672,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.51/"
+                          "filter": "/ZEL\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.51|ZEL\\ →\\ DLP\\ ·\\ ISP2|TEST\\ ·\\ ZEL\\ ISP2|TEST\\ ·\\ DLP\\ ZEL\\ ISP2|10\\.255\\.255\\.51/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -6329,10 +6686,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -6380,11 +6737,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "ZEL · ISP2 · 10.255.255.51",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -6393,17 +6755,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -6413,12 +6775,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -6436,8 +6802,8 @@
         "kind": "Panel",
         "spec": {
           "id": 49,
-          "title": "KRG · ISP2 · 10.255.255.75",
-          "description": "DLP DLP-PL1.5-DC-FW-1:1 → KRG ISP2 overlay 10.255.255.75",
+          "title": "",
+          "description": "KRG · ISP2 · 10.255.255.75",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -6464,10 +6830,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/10\\.255\\.255\\.75/"
+                          "filter": "/KRG\\ ·\\ ISP2\\ ·\\ 10\\.255\\.255\\.75|KRG\\ →\\ DLP\\ ·\\ ISP2|TEST\\ ·\\ KRG\\ ISP2|TEST\\ ·\\ DLP\\ KRG\\ ISP2|10\\.255\\.255\\.75/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -6478,10 +6844,10 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
-                          "useZabbixValueMapping": false
+                          "useZabbixValueMapping": true
                         },
                         "proxy": {
                           "filter": ""
@@ -6529,11 +6895,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value",
-                "wideLayout": true
+                "textMode": "value_and_name",
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 14
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "KRG · ISP2 · 10.255.255.75",
                   "unit": "none",
                   "noValue": "нет данных",
                   "mappings": [
@@ -6542,17 +6913,17 @@
                       "options": {
                         "0": {
                           "text": "DOWN",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 0
                         },
                         "1": {
                           "text": "Интерфейс UP (1)",
-                          "color": "green",
+                          "color": "#0d4a3c",
                           "index": 1
                         },
                         "2": {
                           "text": "DOWN (2)",
-                          "color": "red",
+                          "color": "#8b1e1e",
                           "index": 2
                         }
                       }
@@ -6562,12 +6933,16 @@
                     "mode": "absolute",
                     "steps": [
                       {
+                        "value": null,
+                        "color": "#2a3544"
+                      },
+                      {
                         "value": 0,
-                        "color": "red"
+                        "color": "#8b1e1e"
                       },
                       {
                         "value": 1,
-                        "color": "green"
+                        "color": "#0d4a3c"
                       }
                     ]
                   },
@@ -6585,8 +6960,8 @@
         "kind": "Panel",
         "spec": {
           "id": 50,
-          "title": "DLP · запросы SNMP / 2 мин",
-          "description": "DLP-PL1.5-DC-FW-1:1",
+          "title": "",
+          "description": "DLP · запросы SNMP / 2 мин",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -6613,10 +6988,10 @@
                           "filter": "/.*/"
                         },
                         "host": {
-                          "filter": "DLP-PL1.5-DC-FW-1:1"
+                          "filter": "/DLP-PL1\\.5-DC-FW/"
                         },
                         "item": {
-                          "filter": "/запросы SNMP/"
+                          "filter": "/DLP\\ ·\\ запросы\\ SNMP\\ /\\ 2\\ мин|DLP\\ ·\\ запросы\\ SNMP|запросы SNMP/"
                         },
                         "itemTag": {
                           "filter": ""
@@ -6627,7 +7002,7 @@
                         "options": {
                           "count": false,
                           "disableDataAlignment": false,
-                          "showDisabledItems": false,
+                          "showDisabledItems": true,
                           "skipEmptyValues": false,
                           "useTrends": "default",
                           "useZabbixValueMapping": false
@@ -6679,18 +7054,23 @@
                 },
                 "showPercentChange": false,
                 "textMode": "value_and_name",
-                "wideLayout": true
+                "wideLayout": true,
+                "text": {
+                  "titleSize": 11,
+                  "valueSize": 18
+                }
               },
               "fieldConfig": {
                 "defaults": {
+                  "displayName": "DLP · запросы SNMP / 2 мин",
                   "unit": "none",
                   "noValue": "нет данных",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": 0,
-                        "color": "#1b2838"
+                        "value": null,
+                        "color": "#1a2332"
                       }
                     ]
                   },
@@ -6730,7 +7110,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "Серый — нет достоверных данных. UP интерфейса не подтверждает IPsec SA или VPN. Значение 1 = ifOperStatus up. Host — ASA площадки-строки.",
+                "content": "<div style=\"text-align:center\">Серый — нет достоверных данных. UP интерфейса не подтверждает IPsec SA или VPN.</div>",
                 "mode": "markdown"
               },
               "fieldConfig": {
@@ -6778,7 +7158,7 @@
               "x": 0,
               "y": 4,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-3"
@@ -6791,7 +7171,7 @@
               "x": 6,
               "y": 4,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-4"
@@ -6804,7 +7184,7 @@
               "x": 12,
               "y": 4,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-5"
@@ -6817,7 +7197,7 @@
               "x": 18,
               "y": 4,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-6"
@@ -6828,9 +7208,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 8,
+              "y": 7,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-7"
@@ -6841,9 +7221,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 6,
-              "y": 8,
+              "y": 7,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-8"
@@ -6854,9 +7234,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 12,
-              "y": 8,
+              "y": 7,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-9"
@@ -6867,9 +7247,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 18,
-              "y": 8,
+              "y": 7,
               "width": 6,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-10"
@@ -6880,7 +7260,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 12,
+              "y": 10,
               "width": 20,
               "height": 2,
               "element": {
@@ -6893,9 +7273,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 14,
+              "y": 12,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-12"
@@ -6906,9 +7286,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 14,
+              "y": 12,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-13"
@@ -6919,9 +7299,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 14,
+              "y": 12,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-14"
@@ -6932,9 +7312,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 14,
+              "y": 12,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-15"
@@ -6945,9 +7325,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 18,
+              "y": 15,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-16"
@@ -6958,9 +7338,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 18,
+              "y": 15,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-17"
@@ -6971,9 +7351,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 18,
+              "y": 15,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-18"
@@ -6984,9 +7364,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 18,
+              "y": 15,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-19"
@@ -6997,9 +7377,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 20,
-              "y": 14,
+              "y": 12,
               "width": 4,
-              "height": 8,
+              "height": 6,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-20"
@@ -7010,7 +7390,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 22,
+              "y": 18,
               "width": 20,
               "height": 2,
               "element": {
@@ -7023,9 +7403,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 24,
+              "y": 20,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-22"
@@ -7036,9 +7416,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 24,
+              "y": 20,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-23"
@@ -7049,9 +7429,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 24,
+              "y": 20,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-24"
@@ -7062,9 +7442,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 24,
+              "y": 20,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-25"
@@ -7075,9 +7455,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 28,
+              "y": 23,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-26"
@@ -7088,9 +7468,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 28,
+              "y": 23,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-27"
@@ -7101,9 +7481,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 28,
+              "y": 23,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-28"
@@ -7114,9 +7494,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 28,
+              "y": 23,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-29"
@@ -7127,9 +7507,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 20,
-              "y": 24,
+              "y": 20,
               "width": 4,
-              "height": 8,
+              "height": 6,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-30"
@@ -7140,7 +7520,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 32,
+              "y": 26,
               "width": 20,
               "height": 2,
               "element": {
@@ -7153,9 +7533,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 34,
+              "y": 28,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-32"
@@ -7166,9 +7546,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 34,
+              "y": 28,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-33"
@@ -7179,9 +7559,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 34,
+              "y": 28,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-34"
@@ -7192,9 +7572,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 34,
+              "y": 28,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-35"
@@ -7205,9 +7585,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 38,
+              "y": 31,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-36"
@@ -7218,9 +7598,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 38,
+              "y": 31,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-37"
@@ -7231,9 +7611,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 38,
+              "y": 31,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-38"
@@ -7244,9 +7624,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 38,
+              "y": 31,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-39"
@@ -7257,9 +7637,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 20,
-              "y": 34,
+              "y": 28,
               "width": 4,
-              "height": 8,
+              "height": 6,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-40"
@@ -7270,7 +7650,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 42,
+              "y": 34,
               "width": 20,
               "height": 2,
               "element": {
@@ -7283,9 +7663,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 44,
+              "y": 36,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-42"
@@ -7296,9 +7676,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 44,
+              "y": 36,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-43"
@@ -7309,9 +7689,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 44,
+              "y": 36,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-44"
@@ -7322,9 +7702,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 44,
+              "y": 36,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-45"
@@ -7335,9 +7715,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 48,
+              "y": 39,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-46"
@@ -7348,9 +7728,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 5,
-              "y": 48,
+              "y": 39,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-47"
@@ -7361,9 +7741,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 10,
-              "y": 48,
+              "y": 39,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-48"
@@ -7374,9 +7754,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 15,
-              "y": 48,
+              "y": 39,
               "width": 5,
-              "height": 4,
+              "height": 3,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-49"
@@ -7387,9 +7767,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 20,
-              "y": 44,
+              "y": 36,
               "width": 4,
-              "height": 8,
+              "height": 6,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-50"
@@ -7400,7 +7780,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 52,
+              "y": 42,
               "width": 24,
               "height": 2,
               "element": {
