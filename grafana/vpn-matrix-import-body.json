@@ -1,0 +1,5649 @@
+{
+  "dashboard": {
+    "uid": "vpn-matrix",
+    "title": "VPN · Матрица каналов",
+    "description": "Квадратная матрица как в Zabbix: строка филиал → столбец филиал, в ячейке ISP1 и ISP2 (Потери %). Host — видимое имя (MSK → ZEL · ISP1), группа Network / VPN channels matrix.",
+    "tags": [
+      "vpn",
+      "zabbix",
+      "matrix"
+    ],
+    "timezone": "Europe/Moscow",
+    "schemaVersion": 39,
+    "version": 2,
+    "editable": true,
+    "graphTooltip": 1,
+    "refresh": "30s",
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": [
+        "10s",
+        "30s",
+        "1m",
+        "5m"
+      ]
+    },
+    "fiscalYearStartMonth": 0,
+    "liveNow": false,
+    "weekStart": "",
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "templating": {
+      "list": [
+        {
+          "name": "channel",
+          "label": "Канал",
+          "type": "query",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "eg36e43lolfy8a"
+          },
+          "definition": "Zabbix - host",
+          "hide": 0,
+          "includeAll": false,
+          "multi": false,
+          "refresh": 1,
+          "regex": "",
+          "skipUrlSync": false,
+          "sort": 1,
+          "current": {
+            "selected": true,
+            "text": "MSK → ZEL · ISP1",
+            "value": "MSK → ZEL · ISP1"
+          },
+          "query": {
+            "queryType": "host",
+            "group": "Network / VPN channels matrix",
+            "host": "/→/",
+            "application": "",
+            "item": "",
+            "itemTag": ""
+          }
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "type": "row",
+        "title": "Матрица филиалов (строка → столбец)",
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "panels": []
+      },
+      {
+        "id": 2,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 3,
+          "w": 4,
+          "x": 0,
+          "y": 1
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**СТРОКА ФИЛИАЛ**"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 3,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 3,
+          "w": 4,
+          "x": 4,
+          "y": 1
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**APR**  \n1 Ростелеком 2 Mosline"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 4,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 3,
+          "w": 4,
+          "x": 8,
+          "y": 1
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**MSK**  \n1 Citytelecom 2 MTC"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 5,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 3,
+          "w": 4,
+          "x": 12,
+          "y": 1
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**ZEL**  \n1 Mastertel 2 Dataplanet"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 6,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 3,
+          "w": 4,
+          "x": 16,
+          "y": 1
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**KRG**  \n1 Ростелеком 2 MTC"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 7,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 3,
+          "w": 4,
+          "x": 20,
+          "y": 1
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**DLP**  \n1 Ростелеком 2 Naukanet"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 8,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 0,
+          "y": 4
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**APR**  \n1 Ростелеком 2 Mosline"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 9,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 4,
+          "y": 4
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "\n\n# —"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 10,
+        "type": "stat",
+        "title": "1",
+        "description": "APR → MSK · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 8,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → MSK · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 11,
+        "type": "stat",
+        "title": "2",
+        "description": "APR → MSK · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 10,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → MSK · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 12,
+        "type": "stat",
+        "title": "1",
+        "description": "APR → ZEL · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 12,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → ZEL · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 13,
+        "type": "stat",
+        "title": "2",
+        "description": "APR → ZEL · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 14,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → ZEL · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 14,
+        "type": "stat",
+        "title": "1",
+        "description": "APR → KRG · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 16,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → KRG · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 15,
+        "type": "stat",
+        "title": "2",
+        "description": "APR → KRG · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 18,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → KRG · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 16,
+        "type": "stat",
+        "title": "1",
+        "description": "APR → DLP · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 20,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → DLP · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 17,
+        "type": "stat",
+        "title": "2",
+        "description": "APR → DLP · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 22,
+          "y": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "APR → DLP · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 18,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 0,
+          "y": 9
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**MSK**  \n1 Citytelecom 2 MTC"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 19,
+        "type": "stat",
+        "title": "1",
+        "description": "MSK → APR · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 4,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → APR · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 20,
+        "type": "stat",
+        "title": "2",
+        "description": "MSK → APR · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 6,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → APR · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 21,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 8,
+          "y": 9
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "\n\n# —"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 22,
+        "type": "stat",
+        "title": "1",
+        "description": "MSK → ZEL · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 12,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → ZEL · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 23,
+        "type": "stat",
+        "title": "2",
+        "description": "MSK → ZEL · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 14,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → ZEL · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 24,
+        "type": "stat",
+        "title": "1",
+        "description": "MSK → KRG · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 16,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → KRG · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 25,
+        "type": "stat",
+        "title": "2",
+        "description": "MSK → KRG · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 18,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → KRG · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 26,
+        "type": "stat",
+        "title": "1",
+        "description": "MSK → DLP · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 20,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → DLP · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 27,
+        "type": "stat",
+        "title": "2",
+        "description": "MSK → DLP · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 22,
+          "y": 9
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "MSK → DLP · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 28,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 0,
+          "y": 14
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**ZEL**  \n1 Mastertel 2 Dataplanet"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 29,
+        "type": "stat",
+        "title": "1",
+        "description": "ZEL → APR · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 4,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → APR · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 30,
+        "type": "stat",
+        "title": "2",
+        "description": "ZEL → APR · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 6,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → APR · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 31,
+        "type": "stat",
+        "title": "1",
+        "description": "ZEL → MSK · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 8,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → MSK · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 32,
+        "type": "stat",
+        "title": "2",
+        "description": "ZEL → MSK · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 10,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → MSK · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 33,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 12,
+          "y": 14
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "\n\n# —"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 34,
+        "type": "stat",
+        "title": "1",
+        "description": "ZEL → KRG · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 16,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → KRG · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 35,
+        "type": "stat",
+        "title": "2",
+        "description": "ZEL → KRG · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 18,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → KRG · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 36,
+        "type": "stat",
+        "title": "1",
+        "description": "ZEL → DLP · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 20,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → DLP · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 37,
+        "type": "stat",
+        "title": "2",
+        "description": "ZEL → DLP · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 22,
+          "y": 14
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "ZEL → DLP · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 38,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 0,
+          "y": 19
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**KRG**  \n1 Ростелеком 2 MTC"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 39,
+        "type": "stat",
+        "title": "1",
+        "description": "KRG → APR · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 4,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → APR · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 40,
+        "type": "stat",
+        "title": "2",
+        "description": "KRG → APR · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 6,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → APR · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 41,
+        "type": "stat",
+        "title": "1",
+        "description": "KRG → MSK · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 8,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → MSK · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 42,
+        "type": "stat",
+        "title": "2",
+        "description": "KRG → MSK · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 10,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → MSK · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 43,
+        "type": "stat",
+        "title": "1",
+        "description": "KRG → ZEL · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 12,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → ZEL · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 44,
+        "type": "stat",
+        "title": "2",
+        "description": "KRG → ZEL · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 14,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → ZEL · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 45,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 16,
+          "y": 19
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "\n\n# —"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 46,
+        "type": "stat",
+        "title": "1",
+        "description": "KRG → DLP · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 20,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → DLP · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 47,
+        "type": "stat",
+        "title": "2",
+        "description": "KRG → DLP · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 22,
+          "y": 19
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "KRG → DLP · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 48,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 0,
+          "y": 24
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "**DLP**  \n1 Ростелеком 2 Naukanet"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 49,
+        "type": "stat",
+        "title": "1",
+        "description": "DLP → APR · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 4,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → APR · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 50,
+        "type": "stat",
+        "title": "2",
+        "description": "DLP → APR · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 6,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → APR · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 51,
+        "type": "stat",
+        "title": "1",
+        "description": "DLP → MSK · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 8,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → MSK · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 52,
+        "type": "stat",
+        "title": "2",
+        "description": "DLP → MSK · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 10,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → MSK · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 53,
+        "type": "stat",
+        "title": "1",
+        "description": "DLP → ZEL · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 12,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → ZEL · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 54,
+        "type": "stat",
+        "title": "2",
+        "description": "DLP → ZEL · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 14,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → ZEL · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 55,
+        "type": "stat",
+        "title": "1",
+        "description": "DLP → KRG · ISP1",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 16,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → KRG · ISP1"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "1",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 56,
+        "type": "stat",
+        "title": "2",
+        "description": "DLP → KRG · ISP2",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 2,
+          "x": 18,
+          "y": 24
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "DLP → KRG · ISP2"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "displayName": "2",
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "noValue": "нет данных",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "wideLayout": false,
+          "showPercentChange": false
+        }
+      },
+      {
+        "id": 57,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 5,
+          "w": 4,
+          "x": 20,
+          "y": 24
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "\n\n# —"
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 58,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "h": 2,
+          "w": 24,
+          "x": 0,
+          "y": 29
+        },
+        "options": {
+          "mode": "markdown",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "Зелёный — ответ (потери &lt; 5%). Оранжевый — качество (5–20%). Красный — нет ICMP / потери ≥ 20%. Серый — нет данных. Значение в квадрате — **Потери, %**. Цифра сверху — ISP1 / ISP2. Хост Zabbix: `{строка} → {столбец} · ISPn`."
+        },
+        "pluginVersion": "11.0.0"
+      },
+      {
+        "id": 59,
+        "type": "row",
+        "title": "Графики канала $channel",
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 31
+        },
+        "panels": []
+      },
+      {
+        "id": 60,
+        "type": "stat",
+        "title": "ICMP",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 4,
+          "x": 0,
+          "y": 32
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "ICMP"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "none",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "red",
+                  "value": null
+                },
+                {
+                  "color": "green",
+                  "value": 1
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        }
+      },
+      {
+        "id": 61,
+        "type": "stat",
+        "title": "Потери",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 5,
+          "x": 4,
+          "y": 32
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 5
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        }
+      },
+      {
+        "id": 62,
+        "type": "stat",
+        "title": "RTT мин.",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 5,
+          "x": 9,
+          "y": 32
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "RTT мин."
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "yellow",
+                  "value": 0.05
+                },
+                {
+                  "color": "red",
+                  "value": 0.1
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        }
+      },
+      {
+        "id": 63,
+        "type": "stat",
+        "title": "RTT сред.",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 5,
+          "x": 14,
+          "y": 32
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "RTT сред."
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "yellow",
+                  "value": 0.05
+                },
+                {
+                  "color": "red",
+                  "value": 0.1
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        }
+      },
+      {
+        "id": 64,
+        "type": "stat",
+        "title": "RTT макс.",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 5,
+          "x": 19,
+          "y": 32
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "RTT макс."
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "yellow",
+                  "value": 0.05
+                },
+                {
+                  "color": "red",
+                  "value": 0.1
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        }
+      },
+      {
+        "id": 65,
+        "type": "timeseries",
+        "title": "$channel · ICMP и потери",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 36
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "ICMP"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [
+              {
+                "def": {
+                  "category": "Alias",
+                  "defaultParams": [],
+                  "name": "setAlias",
+                  "params": [
+                    {
+                      "name": "alias",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "params": [
+                  "$__zbx_item"
+                ],
+                "text": "setAlias($__zbx_item)"
+              }
+            ],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "Потери"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [
+              {
+                "def": {
+                  "category": "Alias",
+                  "defaultParams": [],
+                  "name": "setAlias",
+                  "params": [
+                    {
+                      "name": "alias",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "params": [
+                  "$__zbx_item"
+                ],
+                "text": "setAlias($__zbx_item)"
+              }
+            ],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 1,
+              "fillOpacity": 10,
+              "showPoints": "never",
+              "spanNulls": false,
+              "axisPlacement": "auto"
+            },
+            "color": {
+              "mode": "palette-classic"
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Потери"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "percent"
+                },
+                {
+                  "id": "custom.axisPlacement",
+                  "value": "right"
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true,
+            "calcs": [
+              "lastNotNull"
+            ]
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        }
+      },
+      {
+        "id": 66,
+        "type": "timeseries",
+        "title": "$channel · RTT",
+        "datasource": {
+          "type": "alexanderzobnin-zabbix-datasource",
+          "uid": "eg36e43lolfy8a"
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 36
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "alexanderzobnin-zabbix-datasource",
+              "uid": "eg36e43lolfy8a"
+            },
+            "queryType": "0",
+            "resultFormat": "time_series",
+            "mode": 0,
+            "group": {
+              "filter": "Network / VPN channels matrix"
+            },
+            "host": {
+              "filter": "$channel"
+            },
+            "item": {
+              "filter": "/^RTT /"
+            },
+            "itemTag": {
+              "filter": ""
+            },
+            "application": {
+              "filter": ""
+            },
+            "functions": [
+              {
+                "def": {
+                  "category": "Alias",
+                  "defaultParams": [],
+                  "name": "setAlias",
+                  "params": [
+                    {
+                      "name": "alias",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "params": [
+                  "$__zbx_item"
+                ],
+                "text": "setAlias($__zbx_item)"
+              }
+            ],
+            "options": {
+              "showDisabledItems": false,
+              "skipEmptyValues": false,
+              "disableDataAlignment": false,
+              "useZabbixValueMapping": false
+            },
+            "table": {
+              "skipEmptyValues": false
+            },
+            "tags": {
+              "filter": ""
+            },
+            "trigger": {
+              "filter": ""
+            },
+            "proxy": {
+              "filter": ""
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 1,
+              "fillOpacity": 8,
+              "showPoints": "never",
+              "spanNulls": false,
+              "axisPlacement": "auto"
+            },
+            "color": {
+              "mode": "palette-classic"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true,
+            "calcs": [
+              "lastNotNull",
+              "max"
+            ]
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        }
+      }
+    ]
+  },
+  "overwrite": true,
+  "message": "VPN matrix: квадратные ячейки ISP1/ISP2 как в Zabbix"
+}

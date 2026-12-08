@@ -153,6 +153,7 @@ route:
 | Виртуальные машины | — | — |
 | Каналы связи | Доступность | `links` |
 | VPN · SA и источники | VPN | `vpn-sa-src` |
+| VPN · Матрица каналов | VPN | `vpn-matrix` |
 
 ### Datasources
 
@@ -226,6 +227,23 @@ route:
 Причина: `group_filter = "Network / VPN channels matrix"` подходит только для хостов `VPN-MATRIX-*`. Хосты вкладки 1 (`VPN-EXTERNAL-TEST-*`, `APR-WH-*`, etc.) — в другой группе Zabbix.
 
 **Исправление**: поменять `group_filter` на `"*"` для не-MATRIX хостов; заголовочные панели (без реального itemid) → тип `text`.
+
+Плагин Zabbix в Grafana фильтрует Host по **видимому имени** (`name`), не по техническому `host`. `VPN-MATRIX-vpn-16-17-MSK` в Host даёт `frames: []`; нужно `MSK → ZEL · ISP1`.
+
+Рабочий дашборд матрицы (ICMP / потери / RTT по всем каналам группы): uid `vpn-matrix`, JSON `grafana/vpn-matrix-dashboard.json`.
+
+Импорт через API требует роль Editor/Admin (`dashboards:create` или `dashboards:write`). Токен, которым ходили в `/api/ds/query`, для записи дашборда недостаточен.
+
+Через API (токен Editor):
+
+```bash
+curl -sk -X POST "https://localhost/api/dashboards/db" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $GTOKEN" \
+  -d @grafana/vpn-matrix-import-body.json
+```
+
+Через UI: Dashboards → New → Import → файл `grafana/vpn-matrix-dashboard.json` (не `*-import-body.json`).
 
 ### Данные item_hosts.json
 
