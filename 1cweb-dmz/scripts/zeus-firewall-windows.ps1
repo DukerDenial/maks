@@ -2,7 +2,7 @@
 # Открывает порты кластера 1С только для адреса 1cweb.
 # Запускать в PowerShell от администратора.
 # Пример:
-#   .\zeus-firewall-windows.ps1 -OnecwebIp 172.17.51.10
+#   .\zeus-firewall-windows.ps1 -OnecwebIp 192.168.55.12
 
 param(
     [Parameter(Mandatory = $true)]
@@ -13,8 +13,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-if ($OnecwebIp -notmatch "^172\.17\.51\.\d{1,3}$") {
-    throw "Ожидается адрес 1cweb из сети 172.17.51.0/24, получено: $OnecwebIp"
+if ($OnecwebIp -ne "192.168.55.12") {
+    throw "Ожидается адрес 1cweb 192.168.55.12, получено: $OnecwebIp"
 }
 
 function Set-OnecFirewallRule {
