@@ -20,5 +20,10 @@ chmod +x "$PLATFORM_INSTALLER"
 [[ -f "$PLATFORM_DIR/wsap24.so" ]] || die "после установки нет $PLATFORM_DIR/wsap24.so"
 [[ -x "$PLATFORM_DIR/webinst" ]] || die "после установки нет $PLATFORM_DIR/webinst"
 
+missing="$(ldd "$PLATFORM_DIR/wsap24.so" | grep "not found" || true)"
+if [[ -n "$missing" ]]; then
+    die "у модуля 1С не хватает библиотек: $missing"
+fi
+
 echo "Модуль: $PLATFORM_DIR/wsap24.so"
 echo "Дальше: 03-publish.sh"

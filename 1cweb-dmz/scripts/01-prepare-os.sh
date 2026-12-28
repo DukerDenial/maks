@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Подготовка Debian 12: пакеты, имя zeus, Apache на localhost, nginx, firewall.
+# Подготовка Ubuntu 24.04: пакеты, имя zeus, Apache на localhost, nginx, firewall.
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,14 +9,20 @@ source "$SCRIPT_DIR/lib.sh"
 need_root
 load_inventory
 
+# Комплект рассчитан на ubuntu-24.04.2-live-server-amd64 и последующие обновления 24.04.
+# shellcheck disable=SC1091
+source /etc/os-release
+[[ "${ID:-}" == "ubuntu" && "${VERSION_ID:-}" == "24.04" ]] || die "нужна Ubuntu 24.04, сейчас: ${PRETTY_NAME:-неизвестно}"
+
 export DEBIAN_FRONTEND=noninteractive
 
 echo "==> Обновление пакетов"
 apt-get update
+# На Ubuntu 24.04 библиотека GLib называется libglib2.0-0t64, пакета libglib2.0-0 нет.
 apt-get install -y --no-install-recommends \
     apache2 nginx ufw curl ca-certificates openssl iproute2 \
     libfreetype6 libgsf-1-114 libgsf-1-common \
-    libglib2.0-0 libodbc2 libkrb5-3 libgssapi-krb5-2 \
+    libglib2.0-0t64 libodbc2 libkrb5-3 libgssapi-krb5-2 \
     fontconfig
 
 echo "==> Имя сервера 1С в /etc/hosts"
