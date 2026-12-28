@@ -1,0 +1,14 @@
+# Публикация 1С. Подставляется скриптом 03-publish.sh.
+# LoadModule должен быть один на весь Apache.
+
+LoadModule _1cws_module "/opt/1cv8/x86_64/__PLATFORM_VERSION__/wsap24.so"
+
+# 1c publication
+Alias "/__PUBLISH_NAME__" "/var/www/1c/__PUBLISH_NAME__/"
+<Directory "/var/www/1c/__PUBLISH_NAME__/">
+    AllowOverride None
+    Options None
+    Require all granted
+    SetHandler 1c-application
+    ManagedApplicationDescriptor "/var/www/1c/__PUBLISH_NAME__/default.vrd"
+</Directory>
