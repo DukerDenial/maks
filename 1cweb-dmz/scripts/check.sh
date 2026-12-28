@@ -25,6 +25,9 @@ check "имя $ZEUS_CONN_NAME резолвится" getent hosts "$ZEUS_CONN_NAM
 check "порт 1540" timeout 3 bash -c "echo >/dev/tcp/${ZEUS_IP}/1540"
 check "порт 1541" timeout 3 bash -c "echo >/dev/tcp/${ZEUS_IP}/1541"
 
+echo "==> Имя сервера"
+check "hostname ${ONECWEB_HOSTNAME}" bash -c "[[ \"\$(hostname)\" == \"${ONECWEB_HOSTNAME}\" ]]"
+
 echo "==> Службы на 1cweb"
 check "apache2 active" systemctl is-active --quiet apache2
 check "nginx active" systemctl is-active --quiet nginx

@@ -14,6 +14,12 @@ load_inventory
 source /etc/os-release
 [[ "${ID:-}" == "ubuntu" && "${VERSION_ID:-}" == "24.04" ]] || die "нужна Ubuntu 24.04, сейчас: ${PRETTY_NAME:-неизвестно}"
 
+echo "==> Имя сервера ${ONECWEB_HOSTNAME}"
+hostnamectl set-hostname "$ONECWEB_HOSTNAME"
+if ! grep -qE "[[:space:]]${ONECWEB_HOSTNAME}([[:space:]]|$)" /etc/hosts; then
+    echo "127.0.1.1 ${ONECWEB_HOSTNAME}" >> /etc/hosts
+fi
+
 export DEBIAN_FRONTEND=noninteractive
 
 echo "==> Обновление пакетов"

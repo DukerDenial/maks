@@ -24,7 +24,7 @@ load_inventory() {
     set +a
 
     local required=(
-        ONECWEB_IP ZEUS_IP ZEUS_NAME PLATFORM_VERSION
+        ONECWEB_HOSTNAME ONECWEB_IP ZEUS_IP ZEUS_NAME PLATFORM_VERSION
         IB_REF PUBLISH_NAME DOMAIN ADMIN_SSH_CIDR
         RPH_PORT_FROM RPH_PORT_TO CERT_MODE
     )
@@ -34,6 +34,7 @@ load_inventory() {
         [[ "${!key}" != *CHANGE_ME* ]] || die "заполните поле $key в inventory.env"
     done
 
+    [[ "$ONECWEB_HOSTNAME" == "v-1c-web" ]] || die "ONECWEB_HOSTNAME должен быть v-1c-web"
     [[ "$ONECWEB_IP" == "192.168.55.12" ]] || die "ONECWEB_IP должен быть 192.168.55.12"
     [[ "$PLATFORM_VERSION" =~ ^8\.3\.[0-9]+\.[0-9]+$ ]] || die "PLATFORM_VERSION должен быть вида 8.3.xx.xxxx"
     [[ "$PUBLISH_NAME" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || die "PUBLISH_NAME: латиница, начинается с буквы"
