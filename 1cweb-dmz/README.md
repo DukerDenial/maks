@@ -52,7 +52,7 @@ DMZ  v-1c-web   172.17.50.115   Ubuntu 24.04
 | `ONECWEB_HOSTNAME` | Уже задан: `v-1c-web` |
 | `ONECWEB_IP` | Уже задан: `172.17.50.115` |
 | `ONECWEB_GW`, `ONECWEB_DNS` | Шлюз и DNS сети `172.17.50.0`, их ещё нужно уточнить |
-| `ZEUS_NAME` / `ZEUS_FQDN` | Имя компьютера `zeus` или FQDN. На Windows Server 2019 кластер обычно зарегистрирован под этим именем |
+| `ZEUS_NAME` / `ZEUS_FQDN` | Имя компьютера сервера 1С: `v-zeus`. Если кластер зарегистрирован под FQDN, укажите его |
 | `PLATFORM_VERSION` | Версия платформы на `zeus`, например `8.3.25.1374`. Снимается скриптом `scripts/zeus-inventory.ps1` |
 | `IB_REF` | Имя базы в кластере, поле «Имя» в консоли кластера |
 | `PUBLISH_NAME` | Имя публикации в URL, латиницей |
@@ -127,7 +127,7 @@ sudo ./scripts/01-prepare-os.sh
 ```bash
 ss -lnt | grep 8080
 curl -sI http://127.0.0.1:8080/ | head
-getent hosts zeus
+getent hosts v-zeus
 ```
 
 ### Шаг 2. Модуль веб-сервера 1С
@@ -251,7 +251,7 @@ timeout 3 bash -c 'echo >/dev/tcp/172.17.50.71/1540' && echo 1540_ok
 timeout 3 bash -c 'echo >/dev/tcp/172.17.50.71/1541' && echo 1541_ok
 ```
 
-На `1cweb` имя `zeus` должно резолвиться в `172.17.50.71`. Если Windows-кластер зарегистрирован под FQDN, пропишите в `inventory.env` именно этот FQDN.
+На `v-1c-web` имя `v-zeus` должно резолвиться в `172.17.50.71`. Если Windows-кластер зарегистрирован под FQDN, пропишите в `inventory.env` именно этот FQDN.
 
 ## 9. Защита публикации
 
