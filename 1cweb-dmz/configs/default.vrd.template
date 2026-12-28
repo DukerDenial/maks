@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<point xmlns="http://v8.1c.ru/8.3/virtual-resource-system"
+		xmlns:xs="http://www.w3.org/2001/XMLSchema"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		base="/__PUBLISH_NAME__"
+		ib="Srvr=&quot;__ZEUS_CONN_NAME__&quot;;Ref=&quot;__IB_REF__&quot;;"
+		enable="__ENABLE_CLIENT__">
+	<ws enable="__ENABLE_WS__"
+			pointEnableCommon="false"
+			publishExtensionsByDefault="false"/>
+	<httpServices publishByDefault="__ENABLE_HTTP_SERVICES__"
+			publishExtensionsByDefault="false"/>
+	<standardOdata enable="__ENABLE_ODATA__"
+			reuseSessions="autouse"
+			sessionMaxAge="20"
+			poolSize="10"
+			poolTimeout="5"/>
+	<debug enable="false"/>
+</point>

@@ -1,0 +1,22 @@
+# Параметры публикации на v-1c-web.
+# Скопируйте в inventory.ps1 и заполните имя базы и имя публикации.
+# Пароли сюда не пишите.
+
+$OnecwebHostname = "v-1c-web"
+$OnecwebIp = "172.17.50.115"
+
+$ZeusIp = "172.17.50.71"
+$ZeusName = "v-zeus"
+
+$PlatformVersion = "8.3.27.1989"
+$PlatformSetup = "\\indukern.local\soft\soft\1C\8.3.27.1989\setup\c64_8_3_27_1989\setup.exe"
+
+# Имя базы в кластере и имя публикации в URL.
+$IbRef = "CHANGE_ME"
+$PublishName = "CHANGE_ME"
+
+$RphPortFrom = 1560
+$RphPortTo = 1591
+
+# Для внешней публикации нужен сертификат. Пока его нет, оставьте пустым.
+$HttpsThumbprint = ""
