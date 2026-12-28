@@ -35,7 +35,7 @@ load_inventory() {
     done
 
     [[ "$ONECWEB_HOSTNAME" == "v-1c-web" ]] || die "ONECWEB_HOSTNAME должен быть v-1c-web"
-    [[ "$ONECWEB_IP" == "192.168.55.12" ]] || die "ONECWEB_IP должен быть 192.168.55.12"
+    [[ "$ONECWEB_IP" == "172.17.50.115" ]] || die "ONECWEB_IP должен быть 172.17.50.115"
     [[ "$PLATFORM_VERSION" =~ ^8\.3\.[0-9]+\.[0-9]+$ ]] || die "PLATFORM_VERSION должен быть вида 8.3.xx.xxxx"
     [[ "$PUBLISH_NAME" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || die "PUBLISH_NAME: латиница, начинается с буквы"
     [[ "$IB_REF" =~ ^[A-Za-z0-9_][A-Za-z0-9_-]*$ ]] || die "IB_REF: допустимы латиница, цифры, _ и -"
